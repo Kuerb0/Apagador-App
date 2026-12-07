@@ -6,7 +6,8 @@
   "exe": {
     "entrada": "apagador_app.py",
     "datos": [
-      "apagador.ico:."
+      "apagador.ico:.",
+      "VERSION.txt:."
     ],
     "incluir": [
       "tkinter"

@@ -14,9 +14,20 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ICON_PATH = os.path.join(BASE_DIR, "apagador.ico")
 
 
+def leer_version():
+    """Versión de VERSION.txt (junto al script o en sys._MEIPASS si va empaquetado); "v?" si falta."""
+    base = getattr(sys, "_MEIPASS", BASE_DIR)
+    try:
+        with open(os.path.join(base, "VERSION.txt"), encoding="utf-8") as f:
+            return "v" + f.read().strip()
+    except OSError:
+        return "v?"
+
+
 def main():
     root = tk.Tk()
-    root.title("Apagador")
+    version = leer_version()
+    root.title(f"Apagador {version}")
     root.geometry("900x650")
     root.attributes("-topmost", True)
 
@@ -212,6 +223,8 @@ def main():
         bg=btn_color, fg=btn_fg, font=("Arial", 14), width=15
     )
     btn_cancelar.pack(side="left", padx=10)
+
+    tk.Label(root, text=version, bg=bg_color, fg="#777777", font=("Arial", 8)).place(relx=1.0, rely=1.0, anchor="se", x=-6, y=-4)
 
     root.mainloop()
 
